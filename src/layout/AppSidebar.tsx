@@ -34,13 +34,8 @@ const navItems: NavItem[] = [
   },
   {
     icon: <DollarLineIcon />,
-    name: "EPS Payment",
-    path: "/eps-payments",
-  },
-  {
-    icon: <BoxCubeIcon />,
-    name: "Crypto Payments",
-    path: "/crypto-payments",
+    name: "Purchase",
+    path: "/purchase",
   },
   {
     icon: <TableIcon />,
