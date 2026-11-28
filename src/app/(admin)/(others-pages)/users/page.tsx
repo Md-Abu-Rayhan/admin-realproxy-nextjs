@@ -30,6 +30,8 @@ export default function UsersPage() {
   const [search, setSearch] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [resellerFilter, setResellerFilter] = useState<string>("all");
+  const [sortBy, setSortBy] = useState<"" | "wallet" | "affiliate" | "earned">("");
+  const [sortDir, setSortDir] = useState<"desc" | "asc">("desc");
   const [loading, setLoading] = useState(true);
 
   // Quick edit modal state
@@ -49,6 +51,10 @@ export default function UsersPage() {
       if (search) params.set("search", search);
       if (resellerFilter === "reseller") params.set("isReseller", "true");
       if (resellerFilter === "regular") params.set("isReseller", "false");
+      if (sortBy) {
+        params.set("sortBy", sortBy);
+        params.set("sortDir", sortDir);
+      }
 
       const res = await apiFetch(`/api/Admin/users?${params}`);
       if (!res.ok) throw new Error("Failed to fetch");
@@ -59,7 +65,25 @@ export default function UsersPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, resellerFilter]);
+  }, [page, search, resellerFilter, sortBy, sortDir]);
+
+  const handleSort = (col: "wallet" | "affiliate" | "earned") => {
+    if (sortBy !== col) {
+      setSortBy(col);
+      setSortDir("desc");
+    } else if (sortDir === "desc") {
+      setSortDir("asc");
+    } else {
+      setSortBy("");
+      setSortDir("desc");
+    }
+    setPage(1);
+  };
+
+  const renderSortIcon = (col: "wallet" | "affiliate" | "earned") => {
+    if (sortBy !== col) return <span className="ml-1 text-gray-400">↕</span>;
+    return <span className="ml-1 text-blue-600 dark:text-blue-400">{sortDir === "asc" ? "↑" : "↓"}</span>;
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -247,9 +271,21 @@ export default function UsersPage() {
                 <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">ID</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Email</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Referral</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Wallet</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Affiliate</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Total Earned</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                  <button type="button" onClick={() => handleSort("wallet")} className="inline-flex items-center justify-end hover:text-gray-800 dark:hover:text-white cursor-pointer">
+                    Wallet{renderSortIcon("wallet")}
+                  </button>
+                </th>
+                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                  <button type="button" onClick={() => handleSort("affiliate")} className="inline-flex items-center justify-end hover:text-gray-800 dark:hover:text-white cursor-pointer">
+                    Affiliate{renderSortIcon("affiliate")}
+                  </button>
+                </th>
+                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                  <button type="button" onClick={() => handleSort("earned")} className="inline-flex items-center justify-end hover:text-gray-800 dark:hover:text-white cursor-pointer">
+                    Total Earned{renderSortIcon("earned")}
+                  </button>
+                </th>
                 <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Proxy</th>
                 <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Action</th>
               </tr>
