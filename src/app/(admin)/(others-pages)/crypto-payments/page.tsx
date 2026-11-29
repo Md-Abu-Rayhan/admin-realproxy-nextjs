@@ -168,10 +168,10 @@ export default function CryptoPaymentsPage() {
       setMetrics({
         totalUsers: uniqueUserEmails.size,
         totalAmountBdt,
-        totalAmountUsd: totalAmountBdt / 125,
+        totalAmountUsd: totalAmountBdt / 135,
         successfulCount: successfulPayments.length,
         successAmountBdt,
-        successAmountUsd: successAmountBdt / 125,
+        successAmountUsd: successAmountBdt / 135,
         totalCount: firstJson.totalCount ?? allItems.length,
       });
     } catch (err) {
@@ -437,7 +437,7 @@ export default function CryptoPaymentsPage() {
                         )}
                       </td>
                       <td className="px-4 py-3 text-right font-medium text-gray-800 dark:text-white/90 whitespace-nowrap">
-                        ${(p.amountBdt / 125).toFixed(2)}
+                        ${(p.amountBdt / 135).toFixed(2)}
                       </td>
                       <td className="px-4 py-3">
                         <StatusBadge status={p.status} />
