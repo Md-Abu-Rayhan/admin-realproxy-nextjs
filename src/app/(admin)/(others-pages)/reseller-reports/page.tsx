@@ -550,7 +550,7 @@ export default function ResellerReportsPage() {
                         <div className="flex flex-col">
                           <span>-${Number(item.totalCostUsd).toFixed(2)} USD</span>
                           <span className="text-[11px] text-gray-400 font-normal">
-                            ৳{Number(item.totalCostBdt || Math.round(item.totalCostUsd * 125)).toLocaleString()} BDT
+                            ৳{Number(item.totalCostBdt || Math.round(item.totalCostUsd * 135)).toLocaleString()} BDT
                           </span>
                         </div>
                       </td>
@@ -708,7 +708,7 @@ export default function ResellerReportsPage() {
                         -${Number(selectedItem.totalCostUsd).toFixed(2)}
                       </strong>
                       <span className="text-[10px] text-gray-400">
-                        ৳{Number(selectedItem.totalCostBdt || Math.round(selectedItem.totalCostUsd * 125)).toLocaleString()} BDT
+                        ৳{Number(selectedItem.totalCostBdt || Math.round(selectedItem.totalCostUsd * 135)).toLocaleString()} BDT
                       </span>
                     </div>
 

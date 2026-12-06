@@ -322,10 +322,10 @@ export default function UsersPage() {
                       ${(user.walletBalance || 0).toFixed(2)}
                     </td>
                     <td className="px-4 py-3 text-right text-gray-700 dark:text-gray-200">
-                      ${(user.affiliateBalance / 125).toFixed(2)}
+                      ${(user.affiliateBalance / 135).toFixed(2)}
                     </td>
                     <td className="px-4 py-3 text-right text-gray-700 dark:text-gray-200">
-                      ${(user.totalEarned / 125).toFixed(2)}
+                      ${(user.totalEarned / 135).toFixed(2)}
                     </td>
                     <td className="px-4 py-3 text-gray-700 dark:text-gray-200">
                       {user.proxyAccount ? (

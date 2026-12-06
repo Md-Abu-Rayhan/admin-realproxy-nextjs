@@ -515,8 +515,8 @@ export default function UserInfoPage() {
               )}
               {statCard("Referral Code", data.referralCode || "—", data.referralCode ? "text-blue-600 dark:text-blue-400" : undefined)}
               {statCard("Invitation Code", data.invitationCode || "—")}
-              {statCard("Affiliate Balance", `$${(data.affiliateBalance / 125).toFixed(2)}`, "text-green-600 dark:text-green-400")}
-              {statCard("Total Earned", `$${(data.totalEarned / 125).toFixed(2)}`, "text-green-600 dark:text-green-400")}
+              {statCard("Affiliate Balance", `$${(data.affiliateBalance / 135).toFixed(2)}`, "text-green-600 dark:text-green-400")}
+              {statCard("Total Earned", `$${(data.totalEarned / 135).toFixed(2)}`, "text-green-600 dark:text-green-400")}
               {statCard("Proxy Account", data.proxyAccount || "—")}
               {statCard("Proxy Password", data.proxyPassword || "—")}
               {statCard("Created At", new Date(data.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }))}
@@ -577,8 +577,8 @@ export default function UserInfoPage() {
                 {statCard("Pending", data.paymentSummary.pendingCount, "text-yellow-600 dark:text-yellow-400")}
                 {statCard("Cancelled", data.paymentSummary.cancelledCount)}
                 {statCard("Expired", data.paymentSummary.expiredCount)}
-                {statCard("Revenue", `$${(data.paymentSummary.totalRevenue / 125).toFixed(2)}`, "text-green-600 dark:text-green-400")}
-                {statCard("Avg", `$${(data.paymentSummary.averageTransactionAmount / 125).toFixed(2)}`)}
+                {statCard("Revenue", `$${(data.paymentSummary.totalRevenue / 135).toFixed(2)}`, "text-green-600 dark:text-green-400")}
+                {statCard("Avg", `$${(data.paymentSummary.averageTransactionAmount / 135).toFixed(2)}`)}
               </div>
             </SectionCard>
           )}
@@ -597,7 +597,7 @@ export default function UserInfoPage() {
                   </span>,
                   <span key={p.id + "-m"} className="font-mono text-xs">{p.merchantTransactionId || "—"}</span>,
                   p.productName,
-                  `$${(p.amount / 125).toFixed(2)}`,
+                  `$${(p.amount / 135).toFixed(2)}`,
                   <Badge key={p.id} status={p.status} />,
                   p.paymentMethod || "—",
                   new Date(p.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
@@ -629,8 +629,8 @@ export default function UserInfoPage() {
               <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                 {statCard("Total Referrals", data.affiliateSummary.totalReferrals)}
                 {statCard("Active Buyers", data.affiliateSummary.activeBuyers)}
-                {statCard("Approved Commission", `$${(data.affiliateSummary.approvedCommission / 125).toFixed(2)}`, "text-green-600 dark:text-green-400")}
-                {statCard("Pending Commission", `$${(data.affiliateSummary.pendingCommission / 125).toFixed(2)}`, "text-yellow-600 dark:text-yellow-400")}
+                {statCard("Approved Commission", `$${(data.affiliateSummary.approvedCommission / 135).toFixed(2)}`, "text-green-600 dark:text-green-400")}
+                {statCard("Pending Commission", `$${(data.affiliateSummary.pendingCommission / 135).toFixed(2)}`, "text-yellow-600 dark:text-yellow-400")}
               </div>
             </SectionCard>
           )}
@@ -644,8 +644,8 @@ export default function UserInfoPage() {
                   c.id,
                   c.referredUserId,
                   <span key={c.id} className="font-mono text-xs">{c.sourceOrderId}</span>,
-                  `$${(c.purchaseAmount / 125).toFixed(2)}`,
-                  `$${(c.commissionAmount / 125).toFixed(2)}`,
+                  `$${(c.purchaseAmount / 135).toFixed(2)}`,
+                  `$${(c.commissionAmount / 135).toFixed(2)}`,
                   <Badge key={c.id} status={c.status} />,
                   new Date(c.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
                 ])}
@@ -661,7 +661,7 @@ export default function UserInfoPage() {
                 rows={data.walletPurchases.map((w) => [
                   w.id,
                   w.bandwidthGb,
-                  `$${(w.amountDeducted / 125).toFixed(2)}`,
+                  `$${(w.amountDeducted / 135).toFixed(2)}`,
                   w.balanceMb.toFixed(1),
                   <Badge key={w.id} status={w.status} />,
                   new Date(w.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),

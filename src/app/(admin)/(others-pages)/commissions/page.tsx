@@ -211,10 +211,10 @@ export default function PendingCommissionsPage() {
                   </td>
                   <td className="px-4 py-3 font-mono text-xs text-gray-500 dark:text-gray-400">{c.sourceOrderId}</td>
                   <td className="px-4 py-3 text-gray-700 dark:text-gray-200">
-                    ${(Number(c.purchaseAmount) / 125).toFixed(2)}
+                    ${(Number(c.purchaseAmount) / 135).toFixed(2)}
                   </td>
                   <td className="px-4 py-3 font-semibold text-green-600 dark:text-green-400">
-                    ${(Number(c.commissionAmount) / 125).toFixed(2)}
+                    ${(Number(c.commissionAmount) / 135).toFixed(2)}
                   </td>
                   <td className="px-4 py-3 text-gray-500 dark:text-gray-400 whitespace-nowrap">
                     {new Date(c.createdAt).toLocaleDateString()}
